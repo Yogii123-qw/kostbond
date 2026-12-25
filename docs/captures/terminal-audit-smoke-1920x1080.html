@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Proof insert: license audit and server smoke</title><style>*{box-sizing:border-box;margin:0}html,body{overflow-x:clip;background:#0b1220}body{font-family:"Noto Sans","DejaVu Sans",sans-serif;color:#e6edf3}.stage{width:1920px;height:1080px;padding:48px 80px;background:#0b1220}.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}h1{font-size:44px;letter-spacing:-.02em}.date{font-size:26px;color:#a9bccd}.term{background:#0d1626;border:1px solid rgba(230,237,243,.22);border-radius:16px;padding:36px 40px;height:852px;overflow:hidden}.cmd{font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace;font-size:27px;color:#2bc4b2;margin-bottom:24px}pre{font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace;font-size:24px;line-height:1.45;white-space:pre-wrap;word-break:break-all;color:#e6edf3}.foot{margin-top:22px;font-size:24px;color:#a9bccd}</style></head><body><main class="stage"><div class="top"><h1>Proof insert: license audit and server smoke</h1><div class="date">17 December 2026</div></div><section class="term" aria-label="Terminal capture"><div class="cmd">$ npm run audit:licenses + local server smoke</div><pre>license audit packages=44
+license Apache-2.0 count=3
+license BSD-3-Clause count=1
+license MIT count=40
+license audit violations=0
+Exit code: 0
+
+KostBond local server listening on http://localhost:4179
+Unsigned transaction preparation only. No signing, no submission.
+GET / -&gt; HTTP 200
+POST /api/prepare empty JSON -&gt; HTTP 400 body: {&quot;error&quot;:&quot;kind must be one of: setup, deposit, rent, release, deadline-refund&quot;}
+POST /api/prepare wrong content type -&gt; HTTP 415 body: {&quot;error&quot;:&quot;Content type must be application/json&quot;}
+POST /api/prepare broken JSON -&gt; HTTP 400 body: {&quot;error&quot;:&quot;Request body must be valid JSON&quot;}
+Exit code: 0</pre></section><div class="foot">Unsigned preparations only. No transaction signed or submitted yet.</div></main></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shot 4: prepared transactions</title><style>*{box-sizing:border-box;margin:0}html,body{overflow-x:clip;background:#0b1220}body{font-family:"Noto Sans","DejaVu Sans",sans-serif;color:#e6edf3}.stage{width:1920px;height:1080px;padding:48px 80px;background:#0b1220}.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}h1{font-size:44px;letter-spacing:-.02em}.date{font-size:26px;color:#a9bccd}.term{background:#0d1626;border:1px solid rgba(230,237,243,.22);border-radius:16px;padding:36px 40px;height:852px;overflow:hidden}.cmd{font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace;font-size:27px;color:#2bc4b2;margin-bottom:24px}pre{font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace;font-size:23px;line-height:1.45;white-space:pre-wrap;word-break:break-all;color:#e6edf3}.foot{margin-top:22px;font-size:24px;color:#a9bccd}</style></head><body><main class="stage"><div class="top"><h1>Shot 4: prepared transactions</h1><div class="date">25 December 2026</div></div><section class="term" aria-label="Terminal capture"><div class="cmd">$ npm run demo</div><pre>
+&gt; kostbond@0.1.0 build
+&gt; tsc -p tsconfig.json
+
+deadline-refund source=GCJGAPJH2J7QNX2ORNVSZS7C3VDOIZOCI4QZBVNGDKIS6VMDM6HBQQJJ sequence=43 signatures=0 hash=5054753274355ecc64518379a3b19ad0a6b051ec7105f8fea4d76fa2ac262286
+escrow-setup source=GCJGAPJH2J7QNX2ORNVSZS7C3VDOIZOCI4QZBVNGDKIS6VMDM6HBQQJJ sequence=43 signatures=0 hash=2f9f61e3892a4c61dbc580b213f519fde2be5c982207015a7b8880a5498e04bb
+deposit source=GAWDCJCOOMAWLXF5F2OSOYRKZJKLM6LF2J23TVOCSE3F5HEQ455BXX2S sequence=8 signatures=0 hash=1ea2e023b1e7ec54ee7a52c2cf59708bcb46d8d1ed7a295778a64b2767eaa38a
+rent-payment source=GAWDCJCOOMAWLXF5F2OSOYRKZJKLM6LF2J23TVOCSE3F5HEQ455BXX2S sequence=9 signatures=0 hash=b8d076359ab3e5771611d90202a86b0153bacfbe9513f1d6a8387069af3e7b95
+release source=GCJGAPJH2J7QNX2ORNVSZS7C3VDOIZOCI4QZBVNGDKIS6VMDM6HBQQJJ sequence=43 signatures=0 hash=64daa83d1be3cfb3b58cd24c135e0739eb0d90bb791b42bc97c3a4aa986e036d
+rent proof months=3 onTime=3 rate=100 verify=true proofHash=0597ba4ea25716d35481074e618ae87505ac260d4a7fd4a965ab91a9f79f3478
+guardian at lease end: prepare-release. Lease has ended. This release needs tenant and landlord signatures.
+guardian warnings=3 kinds=anchor-not-landed,rent-due,lease-end-near delivery=none-list-only
+evidence timeline entries=9 verify=true head=815be6225e1275d435250c60f400871ec2405452d1175169091d304eeb520bca
+evidence tamper check rejected=true
+evidence anchor kind=evidence-anchor source=arbiter signatures=0 verify=true hash=79b001d4a7333c18b5812e487a64e14c626088d7b7fcf3a1b093db6dd2d9702c
+All transactions above are unsigned testnet preparations. No transaction was signed or submitted.</pre></section><div class="foot">Demo preparations stay unsigned. Landed testnet hashes sit in TESTNET-PROOF.md.</div></main></body></html>

@@ -1,0 +1,13 @@
+
+> kostbond@0.1.0 audit:licenses
+> npm run build && node dist/src/license-cli.js
+
+
+> kostbond@0.1.0 build
+> tsc -p tsconfig.json
+
+license audit packages=44
+license Apache-2.0 count=3
+license BSD-3-Clause count=1
+license MIT count=40
+license audit violations=0

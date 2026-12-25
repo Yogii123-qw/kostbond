@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KostBond architecture</title>
+<style>
+  body { margin: 0; padding: 32px; background: #f7f9fc; color: #14202e;
+    font-family: Inter, system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  p { line-height: 1.6; max-width: 70ch; }
+  svg { width: 100%; height: auto; background: #ffffff; border: 1px solid #d8e0ea;
+    border-radius: 16px; }
+  .box { fill: #ffffff; stroke: #0b3c6c; stroke-width: 1.5; }
+  .accent { fill: #e6f4f6; stroke: #1b9aaa; stroke-width: 1.5; }
+  .label { font-size: 15px; font-weight: 600; fill: #14202e; }
+  .note { font-size: 12px; fill: #43536a; }
+  .line { stroke: #43536a; stroke-width: 1.5; fill: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>KostBond architecture</h1>
+<p>One message: the deposit sits in a 2-of-3 multisig escrow, every exit path
+was fixed before funding, and the guardian agent prepares transactions without
+holding any key.</p>
+<svg viewBox="0 0 960 560" role="img" aria-labelledby="t d">
+  <title id="t">KostBond escrow architecture</title>
+  <desc id="d">Tenant, landlord, and arbiter sign a 2-of-3 multisig escrow on
+  Stellar testnet. A pre-authorized refund with timebounds gives the tenant a
+  deadline exit. The keyless guardian prepares unsigned transactions.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+      markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#43536a"></path>
+    </marker>
+  </defs>
+  <rect class="box" x="32" y="48" width="200" height="72" rx="12"></rect>
+  <text class="label" x="52" y="80">Tenant</text>
+  <text class="note" x="52" y="102">pays deposit and rent</text>
+  <rect class="box" x="32" y="244" width="200" height="72" rx="12"></rect>
+  <text class="label" x="52" y="276">Landlord</text>
+  <text class="note" x="52" y="298">deduction capped pre-funding</text>
+  <rect class="box" x="32" y="440" width="200" height="72" rx="12"></rect>
+  <text class="label" x="52" y="472">Arbiter</text>
+  <text class="note" x="52" y="494">acts only with one party</text>
+
+  <rect class="accent" x="380" y="196" width="240" height="168" rx="16"></rect>
+  <text class="label" x="404" y="232">Escrow account</text>
+  <text class="note" x="404" y="256">Stellar testnet, master weight 0</text>
+  <text class="note" x="404" y="280">2-of-3 multisig, threshold 2</text>
+  <text class="note" x="404" y="304">deposit locked, memo hash terms</text>
+  <text class="note" x="404" y="328">rent memo hashes, no names</text>
+
+  <rect class="box" x="728" y="48" width="200" height="72" rx="12"></rect>
+  <text class="label" x="748" y="80">Release split</text>
+  <text class="note" x="748" y="102">tenant and landlord sign</text>
+  <rect class="box" x="728" y="244" width="200" height="72" rx="12"></rect>
+  <text class="label" x="748" y="276">Dispute path</text>
+  <text class="note" x="748" y="298">arbiter plus one party</text>
+  <rect class="box" x="728" y="440" width="200" height="72" rx="12"></rect>
+  <text class="label" x="748" y="472">Deadline refund</text>
+  <text class="note" x="748" y="494">pre-authorized, timebounds</text>
+
+  <path class="line" d="M232,84 L380,240" marker-end="url(#arr)"></path>
+  <path class="line" d="M232,280 L380,280" marker-end="url(#arr)"></path>
+  <path class="line" d="M232,476 L380,320" marker-end="url(#arr)"></path>
+  <path class="line" d="M620,240 L728,84" marker-end="url(#arr)"></path>
+  <path class="line" d="M620,280 L728,280" marker-end="url(#arr)"></path>
+  <path class="line" d="M620,320 L728,476" marker-end="url(#arr)"></path>
+  <text class="note" x="380" y="412">Guardian agent: prepares unsigned XDR for each path, holds no keys.</text>
+  <text class="note" x="380" y="436">Release and refund compete for one escrow sequence. Both can never land. Every state change appends to a hash-linked evidence timeline, hashes only.</text>
+</svg>
+<p>State machine: created, funded, then released, disputed, or refunded.
+Terminal states reject every further transition. Property tests pin the
+invariants: funded equals deposit, release split conserves stroops, and a
+deduction above the agreed cap is always rejected.</p>
+</main>
+</body>
+</html>

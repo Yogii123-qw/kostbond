@@ -1,0 +1,25 @@
+{
+  "name": "kostbond",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rental deposit escrow on Stellar testnet with 2-of-3 multisig and a keyless guardian agent.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/kostbond.test.js dist/test/property.test.js dist/test/evidence.test.js dist/test/anchor.test.js dist/test/rent-proof.test.js dist/test/licenses.test.js dist/test/api-validation.test.js dist/test/guardian-warnings.test.js dist/test/fuzz.test.js dist/test/security.test.js",
+    "start": "npm run build && node dist/src/server.js",
+    "demo": "npm run build && node dist/src/demo.js",
+    "audit:licenses": "npm run build && node dist/src/license-cli.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

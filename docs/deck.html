@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KostBond deck</title>
+<style>
+:root{
+  --bg:#0b1220; --surface:#121c2e; --elevated:#18263d; --ink:#e6edf3;
+  --muted:#a9bccd; --accent:#2bc4b2; --green:#4cc38a; --amber:#e5b567;
+  --line:rgba(230,237,243,.14);
+  --font:"Noto Sans","Public Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{display:grid;place-items:center}
+#stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center;background:radial-gradient(1100px 620px at 82% 8%,rgba(43,196,178,.13),transparent 60%),var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:96px 128px 120px;display:none;flex-direction:column;justify-content:center}
+.slide.active{display:flex}
+h1{font-size:118px;line-height:1.02;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+h2{font-size:76px;line-height:1.08;letter-spacing:-.02em;max-width:1500px;overflow-wrap:break-word;min-width:0}
+.lede{font-size:38px;line-height:1.45;color:var(--muted);max-width:1280px;margin-top:36px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:64px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:40px}
+.card h3{font-size:36px;margin-bottom:18px}
+.card p{font-size:29px;line-height:1.5;color:var(--muted)}
+.big{font-size:150px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.big small{font-size:44px;color:var(--muted);font-weight:600}
+.row{display:flex;gap:64px;align-items:center;margin-top:56px}
+.row>*{min-width:0}
+svg{display:block;max-width:100%}
+svg text{font-family:var(--font);fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+svg .node{fill:var(--elevated)}
+svg .panel{fill:var(--surface)}
+svg .a{stroke:var(--accent)}
+svg .g{stroke:var(--green)}
+svg .w{stroke:var(--amber)}
+svg .l{stroke:var(--muted)}
+table{border-collapse:collapse;margin-top:56px;width:100%}
+th,td{font-size:32px;text-align:left;padding:26px 28px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td.score{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--accent);text-align:right}
+th.score{text-align:right}
+.honest{border:1px solid var(--amber);border-radius:20px;padding:44px 48px;margin-top:56px;background:rgba(229,181,103,.07)}
+.honest p{font-size:34px;line-height:1.5}
+#hud{position:absolute;left:128px;right:128px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--muted);font-family:var(--mono);font-variant-numeric:tabular-nums}
+#bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--accent);transform:scaleX(.111);transform-origin:left center;transition:transform 200ms var(--ease)}
+button{background:var(--elevated);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:56px;min-height:56px;font-size:26px;cursor:pointer;transition:transform 160ms var(--ease)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.nav{display:flex;gap:14px}
+.notes{display:none;margin-top:40px;font-size:26px;line-height:1.5;color:var(--amber);max-width:1400px}
+body.shownotes .slide.active .notes{display:block}
+::selection{background:var(--accent);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:landscape;margin:0}
+  body{display:block}
+  #stage{transform:none!important;width:100%;height:auto;overflow:visible}
+  .slide{position:relative;display:flex!important;height:100vh;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #hud,#bar,.notes{display:none!important}
+}
+</style>
+<noscript><style>.slide{position:relative;display:flex!important}#stage{transform:none!important;height:auto;overflow:visible}body{display:block}#hud,#bar{display:none}</style></noscript>
+</head>
+<body>
+<main id="stage" aria-label="KostBond presentation">
+<section class="slide active" id="s1">
+  <h1>KostBond</h1>
+  <p class="lede">Deposit escrow for Indonesian boarding houses, held by a 2-of-3 Stellar multisig. Terms are fixed before funding, and the refund path is built before the deposit moves.</p>
+  <p class="notes">Open with the one sentence: terms first, money second. No live claim on this slide.</p>
+</section>
+<section class="slide" id="s2">
+  <h2>The deposit has no written return terms</h2>
+  <div class="grid two">
+    <div class="card"><p class="big"><span class="num">21.30%</span></p><p>of Jakarta households rent or contract their housing. Susenas March 2024, household denominator.</p></div>
+    <div class="card"><p class="big"><span class="num">5.06%</span></p><p>of households nationally rent or contract. Kost supply runs largely informal, cash based, without formal contracts.</p></div>
+  </div>
+  <p class="lede">Deposits sit in a personal account. Missing records are the usual root of return disputes.</p>
+  <p class="notes">No market size figure is claimed. Listing counts conflict and carry no consistent denominator.</p>
+</section>
+<section class="slide" id="s3">
+  <h2>No single party can move the deposit</h2>
+  <div class="row">
+    <svg width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="dtitle ddesc">
+      <title id="dtitle">2-of-3 multisig escrow</title>
+      <desc id="ddesc">Tenant, landlord, and arbiter each hold a weight 1 signer. The escrow account master key weight is zero and thresholds are two.</desc>
+      <circle cx="190" cy="130" r="96" class="node a" stroke-width="3"/>
+      <circle cx="190" cy="390" r="96" class="node g" stroke-width="3"/>
+      <circle cx="490" cy="260" r="96" class="node w" stroke-width="3"/>
+      <rect x="700" y="150" width="240" height="220" rx="20" class="panel l" stroke-width="2"/>
+      <path d="M286 160 L700 220 M286 360 L700 300 M586 260 L700 260" class="l" stroke-width="2" fill="none"/>
+      <text x="190" y="122" text-anchor="middle" font-size="34" font-weight="700">Tenant</text>
+      <text x="190" y="162" text-anchor="middle" font-size="26" class="mut">weight 1</text>
+      <text x="190" y="382" text-anchor="middle" font-size="34" font-weight="700">Landlord</text>
+      <text x="190" y="422" text-anchor="middle" font-size="26" class="mut">weight 1</text>
+      <text x="490" y="252" text-anchor="middle" font-size="34" font-weight="700">Arbiter</text>
+      <text x="490" y="292" text-anchor="middle" font-size="26" class="mut">weight 1</text>
+      <text x="820" y="242" text-anchor="middle" font-size="34" font-weight="700">Escrow</text>
+      <text x="820" y="284" text-anchor="middle" font-size="26" class="mut">master weight 0</text>
+      <text x="820" y="324" text-anchor="middle" font-size="26" class="mut">threshold 2</text>
+    </svg>
+    <div>
+      <div class="card"><h3>Fixed before funding</h3><p>Deposit, deduction cap, lease end, and dispute window are agreed first.</p></div>
+      <div class="card" style="margin-top:32px"><h3>Cap held to one stroop</h3><p>A deduction above the agreed cap is rejected by the state machine.</p></div>
+    </div>
+  </div>
+  <p class="notes">Normal release needs tenant and landlord. A dispute needs the arbiter plus one party.</p>
+</section>
+<section class="slide" id="s4">
+  <h2>The exit is built before the deposit</h2>
+  <div class="grid">
+    <div class="card"><h3>Pre-authorized refund</h3><p>Built before funding. Its hash is registered as a weight 2 signer during setup.</p></div>
+    <div class="card"><h3>Timebounds guard it</h3><p>The refund opens only after the dispute window ends. Anyone can submit it then.</p></div>
+    <div class="card"><h3>One sequence, one winner</h3><p>Release and refund compete for the same escrow sequence. Both can never land.</p></div>
+  </div>
+  <p class="notes">This is the deadline exit that needs no party signature after the window closes.</p>
+</section>
+<section class="slide" id="s5">
+  <h2>Every claim leaves a hash, never the text</h2>
+  <div class="row">
+    <svg width="1500" height="300" viewBox="0 0 1500 300" role="img" aria-labelledby="etitle edesc">
+      <title id="etitle">Hash-linked evidence timeline</title>
+      <desc id="edesc">Terms, funding, rent, dispute, evidence, and resolution entries chain by SHA-256 hash.</desc>
+      <path d="M150 150 H1350" class="l" stroke-width="2"/>
+      <g font-size="27" text-anchor="middle">
+        <circle cx="150" cy="150" r="34" class="node a" stroke-width="3"/><text x="150" y="245">Terms</text>
+        <circle cx="390" cy="150" r="34" class="node a" stroke-width="3"/><text x="390" y="245">Funding</text>
+        <circle cx="630" cy="150" r="34" class="node a" stroke-width="3"/><text x="630" y="245">Rent</text>
+        <circle cx="870" cy="150" r="34" class="node w" stroke-width="3"/><text x="870" y="245">Dispute</text>
+        <circle cx="1110" cy="150" r="34" class="node w" stroke-width="3"/><text x="1110" y="245">Evidence</text>
+        <circle cx="1350" cy="150" r="34" class="node g" stroke-width="3"/><text x="1350" y="245">Resolution</text>
+      </g>
+    </svg>
+  </div>
+  <p class="lede">Editing, reordering, duplicating, or backdating an entry breaks verification. The chain proves order. It does not prove a caller clock was true.</p>
+  <p class="notes">Evidence text never enters the record, only its SHA-256 hash chained to the previous entry.</p>
+</section>
+<section class="slide" id="s6">
+  <h2>Rent history the tenant can carry</h2>
+  <div class="grid two">
+    <div class="card"><h3>Portable rent proof</h3><p>Each month binds its memo hash and timeline entry, with no tenant name or full address. The proof is hash only, with no signature, so it does not by itself prove a payment landed.</p></div>
+    <div class="card"><h3>Guardian holds no keys</h3><p>It watches deadlines, lists warnings locally, and prepares unsigned transactions. It cannot sign, submit, or move funds.</p></div>
+  </div>
+  <p class="notes">The web page accepts public keys only. There is no signing code and no submission endpoint.</p>
+</section>
+<section class="slide" id="s7">
+  <h2>Proof a judge can run in two minutes</h2>
+  <div class="grid">
+    <div class="card"><p class="big"><span class="num">71</span><small> / 71</small></p><p>Tests passing, 0 failing. Seven seeded property tests over 1,500 generated cases and two seeded fuzz tests over 7,000 cases pin stroop conservation, cap rejection, and tamper rejection.</p></div>
+    <div class="card"><p class="big"><span class="num">6</span><small> landed tx</small></p><p>Successful Stellar testnet transactions, create through two-signature release, each open on the explorer.</p></div>
+    <div class="card"><p class="big"><span class="num">44</span><small> pkgs</small></p><p>Dependency licenses gated, 0 violations. Metadata check only, not legal advice.</p></div>
+  </div>
+  <p class="notes">Command: npm install, npm test, npm run demo on Node.js 20 or newer.</p>
+</section>
+<section class="slide" id="s8">
+  <h2>Built against the judging rubric</h2>
+  <table>
+    <tr><th>Criterion</th><th>Evidence in this deck</th><th class="score">Points</th></tr>
+    <tr><td>Working product</td><td>State machine, unsigned XDR builders, runnable demo, six landed testnet transactions</td><td class="score">30</td></tr>
+    <tr><td>Innovation</td><td>Terms first, pre-authorized refund, evidence timeline</td><td class="score">25</td></tr>
+    <tr><td>Market fit</td><td>Cited kost problem, portable rent proof</td><td class="score">25</td></tr>
+    <tr><td>Code quality</td><td>71 tests, property and fuzz tests, license gate</td><td class="score">20</td></tr>
+  </table>
+  <p class="notes">Points are the published rubric weights, not a promised score.</p>
+</section>
+<section class="slide" id="s9">
+  <h2>The honest boundary</h2>
+  <div class="honest">
+    <p>Six Stellar testnet transactions landed on 25 Dec 2026: create, setup, deposit, rent, evidence anchor, and two-signature release. Hashes and explorer links sit in TESTNET-PROOF.md.</p>
+  </div>
+  <p class="lede">Boundary that remains: testnet only, throwaway accounts, no mainnet funds, and the public repository and submission still wait for owner approval.</p>
+  <p class="notes">Close on the ask: approval for the public repository, video upload, registration, and submission.</p>
+</section>
+<div id="hud"><span>KostBond</span><span id="counter">1 / 9</span><span class="nav"><button id="prev" aria-label="Previous slide">&#8592;</button><button id="next" aria-label="Next slide">&#8594;</button></span></div>
+<div id="bar"></div>
+</main>
+<script>
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var i=0;
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='scale('+s+')';}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(el,k){el.classList.toggle('active',k===i);});document.getElementById('counter').textContent=(i+1)+' / '+slides.length;document.getElementById('bar').style.transform='scaleX('+((i+1)/slides.length)+')';history.replaceState(null,'','#'+slides[i].id);}
+document.getElementById('next').onclick=function(){show(i+1);};
+document.getElementById('prev').onclick=function(){show(i-1);};
+addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(i+1);}
+  else if(e.key==='ArrowLeft'){show(i-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(slides.length-1);}
+  else if(e.key==='n'||e.key==='N'){document.body.classList.toggle('shownotes');}
+});
+addEventListener('resize',fit);
+var start=slides.findIndex(function(el){return '#'+el.id===location.hash;});
+fit();show(start<0?0:start);
+</script>
+</body>
+</html>

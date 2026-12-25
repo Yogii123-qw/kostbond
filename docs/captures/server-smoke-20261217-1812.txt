@@ -1,0 +1,12 @@
+KostBond terminal capture
+Captured: 17 December 2026 18:21 WIB
+Command: local server smoke on port 4179
+
+KostBond local server listening on http://localhost:4179
+Unsigned transaction preparation only. No signing, no submission.
+GET / -> HTTP 200
+POST /api/prepare empty JSON -> HTTP 400 body: {"error":"kind must be one of: setup, deposit, rent, release, deadline-refund"}
+POST /api/prepare wrong content type -> HTTP 415 body: {"error":"Content type must be application/json"}
+POST /api/prepare broken JSON -> HTTP 400 body: {"error":"Request body must be valid JSON"}
+
+Exit code: 0

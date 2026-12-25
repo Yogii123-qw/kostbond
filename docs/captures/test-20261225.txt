@@ -1,0 +1,87 @@
+
+> kostbond@0.1.0 test
+> npm run build && node --test dist/test/kostbond.test.js dist/test/property.test.js dist/test/evidence.test.js dist/test/anchor.test.js dist/test/rent-proof.test.js dist/test/licenses.test.js dist/test/api-validation.test.js dist/test/guardian-warnings.test.js dist/test/fuzz.test.js dist/test/security.test.js
+
+
+> kostbond@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ anchor carries the timeline head in manageData and stays unsigned (181.37979ms)
+✔ anchor never consumes the escrow sequence (5.317868ms)
+✔ anchor refuses a broken or empty timeline (2.678513ms)
+✔ anchor verification rejects a head from another timeline (4.159788ms)
+✔ prepare accepts a well formed body and stays unsigned (74.310237ms)
+✔ prepare rejects duplicate and malformed public keys (2.168897ms)
+✔ prepare rejects negative, zero, and oversized amounts (1.064889ms)
+✔ prepare rejects bad sequences and month indexes (0.811429ms)
+✔ prepare rejects wrong types, unknown fields, and bad kinds (0.777668ms)
+✔ prepare rejects bad dates and deduction above the cap (3.804004ms)
+✔ validatePrepareBody trims keys and keeps types exact (0.425429ms)
+✔ evidence chain verifies across the full dispute path and exports hashes only (136.447109ms)
+✔ evidence chain detects a tampered payload hash (58.28062ms)
+✔ evidence chain detects reordered and duplicated entries (4.345897ms)
+✔ evidence append rejects backwards time and wrong agreement (4.117735ms)
+✔ dispute evidence requires an open dispute and a party actor (5.367142ms)
+✔ evidence head hash is deterministic for identical inputs (1.655026ms)
+✔ fuzz: 6000 seeded random walks keep escrow, evidence, rent proof invariants (791.42911ms)
+✔ fuzz: 1000 seeded tamper cases always break evidence or rent proof (103.513752ms)
+✔ rent due warning fires inside the window and turns action when overdue (276.98982ms)
+✔ lease end and dispute closing warnings respect exact boundaries (2.988108ms)
+✔ refund claimable only after the dispute window ends (2.94297ms)
+✔ unfunded deposit and unlanded anchor warn without claiming delivery (7.492454ms)
+✔ terminal escrow produces no warnings and order is deterministic (4.496334ms)
+✔ invalid warning inputs are rejected (3.444124ms)
+✔ xlm and stroops convert exactly (2.620286ms)
+✔ escrow creation rejects duplicate keys and bad terms (0.490697ms)
+✔ funding must match the agreed deposit exactly (1.284729ms)
+✔ normal release needs tenant and landlord, deduction capped (0.967843ms)
+✔ dispute path needs arbiter plus one party (1.089716ms)
+✔ deadline refund only after the dispute window (0.523786ms)
+✔ rent history records months in order with on-time flags (1.946574ms)
+✔ setup transaction installs 2-of-3 multisig and pre-authorized refund (24.297846ms)
+✔ deadline refund pays tenant in full and opens after the window (57.824595ms)
+✔ deposit and rent transactions carry agreement memo hashes (4.232878ms)
+✔ release split is atomic and capped (2.939495ms)
+✔ invalid public keys are rejected before building (0.282915ms)
+✔ guardian prepares unsigned actions and never signs (2.860847ms)
+✔ release and refund are mutually exclusive in both orders (0.671288ms)
+✔ deduction cap boundary is exact to one stroop (0.489245ms)
+✔ time boundaries are exact for dispute, deduction, and refund (1.493444ms)
+✔ memo hashes match the agreement and rent derivations exactly (2.161166ms)
+✔ multisig thresholds and signer weights are all pinned (2.519053ms)
+✔ release and refund compete for the same escrow sequence (1.569808ms)
+✔ guardian refuses terminal and unfunded states (1.467024ms)
+✔ amount and rent timing boundaries are exact (0.436906ms)
+✔ transaction builders reject duplicate keys and a cap above the deposit (0.200381ms)
+✔ agreement IDs are bounded before hashing (0.893592ms)
+✔ permissive licenses used by the dependency tree are allowed (53.712879ms)
+✔ copyleft licenses are rejected, including inside AND expressions (0.726502ms)
+✔ missing or unrecognized license metadata is unknown, never allowed (0.3862ms)
+✔ audit reports only violating packages with their verdict (1.195386ms)
+✔ property: XLM roundtrip is exact for random stroop amounts (5.88505ms)
+✔ property: funded amount always equals the agreed deposit (51.111712ms)
+✔ property: release split never creates or destroys stroops (5.635545ms)
+✔ property: deduction above the cap is always rejected (4.942634ms)
+✔ property: terminal states absorb every further transition (0.84563ms)
+✔ property: rent history on-time rate matches recorded months (0.93856ms)
+✔ property: dispute resolution needs arbiter plus one party, cap holds (3.979517ms)
+✔ rent proof verifies standalone and against its timeline (106.751005ms)
+✔ rent proof rejects a tampered amount, rate, and tenant key (3.658355ms)
+✔ rent proof rejects skipped, duplicated, and reordered months (3.039416ms)
+✔ rent proof rejects a memo hash from another agreement (3.4087ms)
+✔ rent proof rejects a timeline that is not its own (2.188337ms)
+✔ rent proof export carries hashes and public keys only (2.071281ms)
+✔ security headers are present on static, API, and error responses (67.28138ms)
+✔ missing files and traversal attempts leak no filesystem path (24.670716ms)
+✔ method and content type checks are exact (19.351707ms)
+✔ oversized bodies are rejected and the server stays up (8.057953ms)
+✔ rate limiter blocks after the limit and resets after the window (0.451258ms)
+✔ validator caps field length and unknown field echo (1.080123ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7813.804096

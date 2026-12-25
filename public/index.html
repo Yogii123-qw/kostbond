@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KostBond. Rental deposit escrow on Stellar testnet</title>
+<meta name="description" content="Lock a boarding house deposit in a 2-of-3 Stellar multisig escrow with a deadline refund and verifiable rent history.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to escrow preparation</a>
+<header class="topbar">
+  <a class="brand" href="/">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M9.5 19v-5h5v5"/></svg>
+    <span>KostBond</span>
+  </a>
+  <div class="topbar-actions">
+    <span class="network-chip">Stellar testnet</span>
+    <button id="themeToggle" class="ghost-button" type="button" aria-label="Toggle color theme" aria-pressed="false">Theme</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <p class="hero-context">Deposit escrow for boarding houses</p>
+    <h1>Your deposit, locked by rules both sides agreed to first.</h1>
+    <p class="lede">KostBond puts a rental deposit in a Stellar 2-of-3 multisig escrow. Tenant, landlord, and arbiter each hold one key. Release needs two signatures. If the landlord goes silent past the dispute window, a pre-authorized refund returns the deposit to the tenant.</p>
+    <div class="hero-facts" role="list">
+      <div role="listitem"><strong>2 of 3</strong><span>signatures to release</span></div>
+      <div role="listitem"><strong>0</strong><span>keys held by the guardian agent</span></div>
+      <div role="listitem"><strong>1 hash</strong><span>agreement terms in every memo</span></div>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Escrow preparation">
+    <form id="escrowForm" class="card form-card" aria-busy="false">
+      <h2>Prepare an escrow</h2>
+      <p class="card-note">Public keys only. This page prepares unsigned transactions. Signing happens in each party wallet, never here.</p>
+
+      <label for="agreementId">Agreement ID
+        <input id="agreementId" name="agreementId" required autocomplete="off" placeholder="kost-melati-room-12-2027">
+      </label>
+      <label for="tenantPublicKey">Tenant public key
+        <input id="tenantPublicKey" name="tenantPublicKey" required pattern="G[A-Z2-7]{55}" title="Stellar public key: G followed by 55 base32 characters" autocomplete="off" spellcheck="false" placeholder="G...">
+      </label>
+      <label for="landlordPublicKey">Landlord public key
+        <input id="landlordPublicKey" name="landlordPublicKey" required pattern="G[A-Z2-7]{55}" title="Stellar public key: G followed by 55 base32 characters" autocomplete="off" spellcheck="false" placeholder="G...">
+      </label>
+      <label for="arbiterPublicKey">Arbiter public key
+        <input id="arbiterPublicKey" name="arbiterPublicKey" required pattern="G[A-Z2-7]{55}" title="Stellar public key: G followed by 55 base32 characters" autocomplete="off" spellcheck="false" placeholder="G...">
+      </label>
+      <label for="escrowPublicKey">Escrow account public key
+        <input id="escrowPublicKey" name="escrowPublicKey" required pattern="G[A-Z2-7]{55}" title="Stellar public key: G followed by 55 base32 characters" autocomplete="off" spellcheck="false" placeholder="G...">
+      </label>
+      <div class="field-row">
+        <label for="depositXlm">Deposit (XLM, testnet)
+          <input id="depositXlm" name="depositXlm" required inputmode="decimal" min="0.0000001" step="0.0000001" value="100">
+        </label>
+        <label for="maxDeductionXlm">Maximum deduction (XLM)
+          <input id="maxDeductionXlm" name="maxDeductionXlm" required inputmode="decimal" min="0" step="0.0000001" value="20">
+        </label>
+      </div>
+      <div class="field-row">
+        <label for="leaseEnd">Lease end
+          <input id="leaseEnd" name="leaseEnd" type="date" required>
+        </label>
+        <label for="disputeWindowEnd">Dispute window ends
+          <input id="disputeWindowEnd" name="disputeWindowEnd" type="date" required>
+        </label>
+      </div>
+      <label for="sequence">Source account sequence
+        <input id="sequence" name="sequence" required inputmode="numeric" pattern="[0-9]+" value="0" aria-describedby="sequenceHint">
+        <span class="hint" id="sequenceHint">Read the current sequence from Horizon for the source account of the transaction you prepare.</span>
+      </label>
+
+      <div class="button-row">
+        <button type="submit" data-kind="setup">Prepare setup and refund</button>
+        <button type="submit" data-kind="deposit" class="secondary">Prepare deposit</button>
+        <button type="submit" data-kind="release" class="secondary">Prepare release</button>
+      </div>
+      <p id="formError" class="error" role="alert" tabindex="-1" hidden></p>
+    </form>
+
+    <div class="side-stack">
+      <section class="card" aria-labelledby="howTitle">
+        <h2 id="howTitle">How release works</h2>
+        <ol class="steps">
+          <li><strong>Agree first.</strong> Deposit, maximum deduction, lease end, and dispute window are fixed before funds move.</li>
+          <li><strong>Lock.</strong> The escrow account master key weight becomes 0. Tenant, landlord, and arbiter sign with weight 1 each, threshold 2.</li>
+          <li><strong>Pay rent.</strong> Each monthly payment carries a memo hash of the agreement and month, building a rent history the next landlord can verify.</li>
+          <li><strong>Release or refund.</strong> Normal release needs tenant and landlord. A dispute needs the arbiter plus one party. Silence past the window triggers the pre-authorized refund.</li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="evidenceTitle">
+        <h2 id="evidenceTitle">Dispute evidence timeline</h2>
+        <p>Terms, funding, rent, dispute, evidence, and resolution each append one hash-linked entry. Evidence text stays off the record. Only its hash enters the chain, so editing or reordering an entry breaks verification.</p>
+        <p class="status-line">Tamper-evident order, hashes only. The chain proves sequence, not that a caller supplied clock was true.</p>
+        <p>Any party can anchor the timeline head hash on-chain with one manageData transaction from their own account, so the escrow sequence stays reserved for release or refund. The anchor counts only once that transaction is signed and lands. Until then it is a prepared, unsigned transaction like every other step here.</p>
+      </section>
+
+      <section class="card" aria-labelledby="rentProofTitle">
+        <h2 id="rentProofTitle">Portable rent proof</h2>
+        <p>A tenant leaving one kost can hand the next landlord a rent proof file. Each month carries its memo hash and the timeline entry that recorded it, so the next landlord recomputes every link without trusting a screenshot.</p>
+        <p class="status-line">Hashes and public keys only. The proof carries no signature and does not claim a payment landed on-chain.</p>
+      </section>
+
+      <section class="card" aria-labelledby="guardianTitle">
+        <h2 id="guardianTitle">Guardian agent</h2>
+        <p>The guardian watches deadlines, prepares a deterministic warning list for rent due dates, lease end, dispute window closing, refund claimable, and an unlanded evidence anchor, and prepares unsigned release or refund transactions for humans to sign. It holds no secret keys and cannot move funds, sign, or submit.</p>
+        <p class="status-line">Keyless by design. Warnings are a local list only, no notification is sent. Every prepared transaction leaves this page with zero signatures.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="card output-card" aria-labelledby="outputTitle">
+    <div class="output-head">
+      <h2 id="outputTitle">Prepared transaction</h2>
+      <button id="copyButton" class="ghost-button" type="button" disabled aria-describedby="outputStatus">Copy XDR</button>
+    </div>
+    <p id="outputStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+    <div id="emptyState" class="empty-state">
+      <p>No transaction prepared yet.</p>
+      <p>Fill the public keys and choose a preparation step. The unsigned XDR and its hash will appear here for signing in party wallets.</p>
+    </div>
+    <pre id="output" hidden tabindex="0" aria-label="Prepared unsigned transaction JSON"></pre>
+  </section>
+</main>
+
+<footer>
+  <p>KostBond runs on Stellar testnet. Testnet XLM has no monetary value. Verify every transaction in your wallet before signing.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
